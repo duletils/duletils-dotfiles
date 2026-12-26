@@ -171,7 +171,7 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
 -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
 
--- TODO: I deleted the autocommand that marks text at yank
+-- NOTE: I deleted the autocommand that marks text at yank
 --
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
@@ -363,6 +363,35 @@ require("lazy").setup({
 			vim.keymap.set("n", "<leader>sn", function()
 				builtin.find_files({ cwd = vim.fn.stdpath("config") })
 			end, { desc = "[S]earch [N]eovim files" })
+		end,
+	},
+
+	-- For bibliography
+	{
+		"nvim-telescope/telescope-bibtex.nvim",
+		dependencies = { "nvim-telescope/telescope.nvim" },
+		config = function()
+			require("telescope").setup({
+				extensions = {
+					bibtex = {
+						context = true,
+						cwd_files = true,
+					},
+				},
+			})
+			require("telescope").load_extension("bibtex")
+			vim.keymap.set("n", "<leader>sc", "<cmd>Telescope bibtex<cr>", { desc = "Search Zotero BibTeX" })
+		end,
+	},
+
+	{
+		"lervag/vimtex",
+		lazy = false, -- we don't want to lazy load VimTeX
+		-- tag = "v2.15", -- uncomment to pin to a specific release
+		init = function()
+			-- VimTeX configuration goes here, e.g.
+			vim.g.vimtex_quickfix_enabled = 0
+			vim.g.vimtex_view_method = "zathura"
 		end,
 	},
 
